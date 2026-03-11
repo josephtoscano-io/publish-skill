@@ -49,7 +49,7 @@ The skill will check for gh and walk you through this if it's missing — you do
 ## Invoking the skill
 
 ```
-/publish-skill [skill-name] "[short description]"
+/publish-skill [skill-name]
 ```
 
 Your skill must already exist at `~/.claude/commands/[skill-name].md` or `~/.claude/skills/[skill-name]/SKILL.md` before running.

@@ -5,9 +5,9 @@ Publish a Claude Code skill to GitHub as a structured, public repo — complete 
 ## Arguments
 $ARGUMENTS
 
-Expected format: `[skill-name] "[short description]"`
+Expected format: `[skill-name]`
 
-Example: `acf-migrate "Full ACF migration workflow for WordPress themes"`
+Example: `acf-migrate`
 
 ---
 
@@ -16,7 +16,6 @@ Example: `acf-migrate "Full ACF migration workflow for WordPress themes"`
 ### 1. Parse arguments
 Extract:
 - `skillName` — kebab-case repo name
-- `description` — short one-liner describing what the skill does
 
 ### 2. Gather user config
 Ask the user two questions (use AskUserQuestion if available, otherwise ask in chat):

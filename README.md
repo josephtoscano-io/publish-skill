@@ -35,16 +35,16 @@ Restart your Claude Code session.
 ## Usage
 
 ```
-/publish-skill [skill-name] "[short description]"
+/publish-skill [skill-name]
 ```
 
 Example:
 
 ```
-/publish-skill acf-migrate "Full ACF migration workflow for WordPress themes"
+/publish-skill acf-migrate
 ```
 
-Claude will ask for your GitHub username and local storage path, then handle everything from there.
+Claude reads the skill content, asks for your GitHub username and local storage path, then handles everything from there.
 
 ---
 
