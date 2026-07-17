@@ -9,10 +9,14 @@ Example: `acf-migrate`
 
 ---
 
-## Hardcoded defaults
-- **Repo storage:** `M:\Dropbox\Development\Claude Code\_skill-repos\`
-- **GitHub user:** `josephtoscano-io`
-- **gh CLI:** `C:\Program Files\GitHub CLI\gh.exe`
+## Resolving the environment
+
+Do NOT hardcode any of these — resolve them at run time:
+
+- **GitHub user** — `gh api user --jq .login`. Never assume an account name.
+- **gh CLI** — invoke `gh` from PATH. If it isn't found, tell the user to install it (`winget install GitHub.cli` / `brew install gh`) and stop. If `gh auth status` shows no login, tell them to run `gh auth login` and stop.
+- **Commands directory** — `~/.claude/commands/` (on Windows, `%USERPROFILE%\.claude\commands\`).
+- **Repo storage** — where the repo folder gets built. If the project or user has a configured location (e.g. a `_skill-repos` directory named in a CLAUDE.md), use it. Otherwise ask the user once, and default to the current working directory.
 
 ---
 
@@ -24,13 +28,13 @@ Extract:
 
 ### 2. Read the skill content
 Look for the skill in this order:
-1. `C:\Users\joe\.claude\commands\[skillName].md`
-2. `C:\Users\joe\.claude\skills\[skillName]\SKILL.md`
+1. `~/.claude/commands/[skillName].md`
+2. `~/.claude/skills/[skillName]/SKILL.md`
 
-If not found in either location, ask the user to provide the path. Read the file — this becomes the SKILL.md content.
+If not found in either location, ask the user to provide the path. Read the file — this becomes the published command content.
 
 ### 3. Create repo folder
-Create: `M:\Dropbox\Development\Claude Code\_skill-repos\[skillName]\`
+Create `[skillName]/` inside the resolved repo-storage location.
 
 If the folder already exists, ask the user before proceeding.
 
@@ -45,12 +49,12 @@ Read the command file and write a README that:
 - Installation quick-start: download the command file straight into the commands directory, e.g.
   ```bash
   curl -o ~/.claude/commands/[skillName].md \
-    https://raw.githubusercontent.com/josephtoscano-io/[skillName]/master/[skillName].md
+    https://raw.githubusercontent.com/[githubUser]/[skillName]/master/[skillName].md
   ```
   (On Windows the target is `C:\Users\<you>\.claude\commands\[skillName].md`.)
 - Usage section shows `/[skillName]` invocation with a realistic example drawn from the skill's actual arguments/workflow
 - Infer requirements from the skill content (e.g. if it references Figma MCP, WP-CLI, Python — list them)
-- Tone: direct, no fluff. Match the feel of https://github.com/josephtoscano-io/acf-migrate
+- Tone: direct, no fluff
 
 ### 6. Generate INSTALL.md
 Write INSTALL.md covering:
@@ -74,15 +78,16 @@ Thumbs.db
 ```
 
 ### 10. Init git and push
+Run from inside the repo folder created in step 3:
 ```bash
-cd "M:\Dropbox\Development\Claude Code\_skill-repos\[skillName]"
 git init
 git add .
 git commit -m "Initial commit"
-"C:\Program Files\GitHub CLI\gh.exe" repo create josephtoscano-io/[skillName] --public --source=. --remote=origin --push
+gh repo create [githubUser]/[skillName] --public --source=. --remote=origin --push
 ```
+`[githubUser]` is the account resolved from `gh api user --jq .login`.
 
 ### 11. Report back
-- GitHub URL: `https://github.com/josephtoscano-io/[skillName]`
+- GitHub URL: `https://github.com/[githubUser]/[skillName]`
 - List of files created
 - Any prerequisites inferred from the skill that users will need to install
