@@ -25,7 +25,8 @@ A Claude Code skill that turns any other skill into a structured, public GitHub 
 ## Installation
 
 ```bash
-git clone https://github.com/josephtoscano-io/publish-skill ~/.claude/skills/publish-skill
+curl -o ~/.claude/commands/publish-skill.md \
+  https://raw.githubusercontent.com/josephtoscano-io/publish-skill/master/publish-skill.md
 ```
 
 Restart your Claude Code session.

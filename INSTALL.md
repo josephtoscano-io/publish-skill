@@ -7,22 +7,25 @@
 
 ---
 
-## Option 1 — Clone directly into Claude skills
+## Option 1 — curl the command file
 
 ```bash
-git clone https://github.com/josephtoscano-io/publish-skill ~/.claude/skills/publish-skill
+curl -o ~/.claude/commands/publish-skill.md \
+  https://raw.githubusercontent.com/josephtoscano-io/publish-skill/master/publish-skill.md
 ```
 
-Restart your Claude Code session. The skill is available immediately.
+On Windows the target is `C:\Users\<you>\.claude\commands\publish-skill.md`. Reload Claude Code and run `/publish-skill`.
 
 ---
 
 ## Option 2 — Manual install
 
 1. Download or clone this repo
-2. Copy the folder to `~/.claude/skills/publish-skill/`
-3. Confirm `SKILL.md` exists at the root of that folder
-4. Restart Claude Code
+2. Copy `publish-skill.md` into `~/.claude/commands/`
+   (Windows: `C:\Users\<you>\.claude\commands\`)
+3. Reload Claude Code
+
+Only that one file is needed — the rest of the repo is documentation.
 
 ---
 
